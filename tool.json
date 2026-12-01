@@ -1,16 +1,61 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "programshelf",
+  "title": "Program Shelf",
+  "description": "Search dated Canadian business support programs and services in English and French. Compare ISED editions and follow the issuing organization to check current intake.",
+  "category": "money",
+  "tags": [
+    "Canada",
+    "business programs",
+    "funding",
+    "loans",
+    "export",
+    "advisory services",
+    "ISED",
+    "historical editions"
+  ],
+  "icon": "landmark",
+  "url": "/programshelf/",
+  "source": "https://github.com/jsdyer/programshelf",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "ISED Business Benefits Finder workbooks record dated bilingual program and service listings.",
+    "cadence": "Weekly",
+    "probes": [
+      {
+        "url": "https://coolcode.ca/programshelf/data/status.json",
+        "label": "ISED editions checked",
+        "path": [
+          "checked_at"
+        ],
+        "count_at": {
+          "path": [
+            "program_count"
+          ],
+          "unit": "program and service listings"
+        }
+      }
+    ]
+  },
+  "result_directory": {
+    "path": "results/",
+    "title": "Saved Canadian business support searches"
+  },
+  "use_cases": [
+    {
+      "path": "results/export-programs/",
+      "title": "Canadian export programs and services"
+    },
+    {
+      "path": "results/apprenticeship-support/",
+      "title": "Canadian apprenticeship support for employers"
+    }
+  ],
+  "dataset": {
+    "title": "Canadian business programs and services in the ISED inventory",
+    "file": "data/programs-2025-07.json",
+    "format": "JSON",
+    "section": "source"
   }
 }

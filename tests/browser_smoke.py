@@ -1,74 +1,48 @@
-"""Exercise the built starter at a project subpath in Chromium."""
+"""Check English and French searches, source changes and filters at a project subpath."""
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
-import shutil
-import tempfile
-import sys
-import threading
-from playwright.sync_api import sync_playwright
+from threading import Thread
+import os, tempfile
+from playwright.sync_api import sync_playwright, expect
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-from build import build
-
-
-class QuietHandler(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
-
+ROOT=Path(__file__).resolve().parents[1]
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
 
 def main():
-    screenshots = ROOT / "browser-checks"
-    screenshots.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory() as temporary:
-        shutil.copytree(ROOT / "dist", Path(temporary) / "example-tool")
-        example = Path(temporary) / "preset-fixture"
-        example.mkdir()
-        shutil.copytree(ROOT / "web", example / "web")
-        shutil.copytree(ROOT / "examples/common-pages", example / "common-pages")
-        for name in ("tool.json", "README.md"):
-            shutil.copyfile(ROOT / name, example / name)
-        build(example)
-        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=temporary))
-        threading.Thread(target=server.serve_forever, daemon=True).start()
+    shots=ROOT/'browser-checks'
+    shots.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory() as folder:
+        (Path(folder)/'programshelf').symlink_to(ROOT/'dist',target_is_directory=True)
+        server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=folder))
+        Thread(target=server.serve_forever,daemon=True).start()
         try:
-            with sync_playwright() as p:
-                browser = p.chromium.launch()
-                page = browser.new_page(viewport={"width": 1280, "height": 1000})
-                errors = []
-                page.on("pageerror", lambda error: errors.append(str(error)))
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").input_value() == "Halifax\nLangley\nHalifax\nVancouver"
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert "1 duplicate removed" in page.locator("#status").inner_text()
-                page.locator("#input").fill('<img src=x onerror="alert(1)">\n<img src=x onerror="alert(1)">')
-                assert page.locator("#output").input_value() == '<img src=x onerror="alert(1)">'
-                assert page.locator("img").count() == 0
-                page.locator("#clear").click()
-                assert page.locator("#output").input_value() == ""
-                assert "Paste one item per line" in page.locator("#status").inner_text()
-                page.locator("#sample").click()
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
-                page.set_viewport_size({"width": 390, "height": 844})
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").bounding_box()["y"] < 844
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-                page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
-                page.goto(f"http://127.0.0.1:{server.server_port}/preset-fixture/dist/remove-duplicate-cities/")
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                page.locator("#input").fill("Surrey\nSurrey\nOttawa")
-                assert page.locator("#output").input_value() == "Surrey\nOttawa"
-                page.get_by_role("button", name="Restore example").click()
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                assert not errors, errors
+            with sync_playwright() as pw:
+                browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'))
+                for width,label in [(390,'mobile'),(1280,'desktop')]:
+                    page=browser.new_page(viewport={'width':width,'height':850})
+                    page.goto(f'http://127.0.0.1:{server.server_port}/programshelf/')
+                    expect(page.locator('#more')).to_be_visible()
+                    page.locator('[data-topic="apprenticeship-support"]').click()
+                    expect(page.locator('#records')).to_contain_text('Apprenticeship')
+                    page.locator('#lang').select_option('fr')
+                    expect(page.locator('#records h3').first).to_have_attribute('lang','fr')
+                    page.locator('#clear').click()
+                    page.locator('#q').fill('CanExport')
+                    expect(page.locator('#records')).to_contain_text('CanExport')
+                    page.locator('#edition').select_option('2023-11')
+                    expect(page.locator('#status')).to_contain_text('November 2023 · Showing')
+                    expect(page.locator('#records')).to_contain_text('CanExport')
+                    page.locator('#org').fill('unmatched-test-provider')
+                    expect(page.locator('#status')).to_contain_text('No matches')
+                    page.locator('#clear').click()
+                    expect(page.locator('#more')).to_be_visible()
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    page.screenshot(path=str(shots/(label+'.png')))
+                    page.close()
                 browser.close()
-            print("Browser checks passed: project subpath, sample, clear, safe text and mobile layout")
         finally:
             server.shutdown()
-
-
-if __name__ == "__main__":
-    main()
+    print("Program search, editions, issuer scope and language passed at phone and desktop widths.")
+if __name__=='__main__':main()

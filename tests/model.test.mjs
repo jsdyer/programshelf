@@ -1,21 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
-  });
+import {prepare,matching,issuer} from '../web/model.mjs';
+
+const sample = {en:{title:'Trade advice',short:'Export markets',description:'Advisory support',org:'Example institution',url:''},fr:{title:'Conseils commerciaux',short:'Exportation',description:'Économie régionale',org:'Institution exemple',url:'https://example.ca/fr'}};
+test('search spans languages and handles accents, organization and title scope independently',() => {
+ const rows = prepare([sample]); assert.deepEqual(matching(rows,'conseils economie','EXAMPLE',''),[sample]);
+ assert.deepEqual(matching(rows,'export','','export'),[]);assert.deepEqual(matching(rows,'','institution','trade'),[sample]);
+ assert.deepEqual(matching(rows,'','absent',''),[]);assert.deepEqual(matching(rows,'','', 'new search'),[]);
 });
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
+test('issuer links identify their source language and preserve missing links',()=>{
+ assert.deepEqual(issuer(sample,'en'),{url:'https://example.ca/fr',language:'fr'});
+ assert.equal(issuer({...sample,fr:{...sample.fr,url:''}},'fr').url,'');
 });
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
-});
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
-});
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });

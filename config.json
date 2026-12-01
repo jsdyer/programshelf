@@ -1,0 +1,22 @@
+{
+  "dataset_id": "4e75337e-70d0-4ed7-92d1-3b85192ec6b1",
+  "start_edition": "2023-11",
+  "topics": [
+    {
+      "slug": "export-programs",
+      "title": "Canadian export programs and services",
+      "term": "export",
+      "description": "Find export financing, advisory services and business development programs in ISED’s dated inventory. Each listing identifies the original provider.",
+      "question": "What kind of export help is listed?",
+      "interpretation": "An export guarantee, a market-development contribution and trade advice serve different needs. Start with the program description, then confirm eligible costs, application dates and available support with the provider."
+    },
+    {
+      "slug": "apprenticeship-support",
+      "title": "Canadian apprenticeship support for employers",
+      "term": "apprentice",
+      "description": "Compare employer apprenticeship programs appearing by name in the ISED workbook and follow their issuers for current rules.",
+      "question": "Which apprenticeship costs can an employer ask about?",
+      "interpretation": "Check whether the listing describes a tax credit or a wage subsidy. Those are different ways to support a hire. Verify the apprentice, trade, location and employment period with the organization that runs the program."
+    }
+  ]
+}
