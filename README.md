@@ -3,7 +3,7 @@
 [Search Canadian business support programs](https://coolcode.ca/programshelf/) by topic or organization, read published descriptions in English or French, and compare dated editions of Innovation, Science and Economic Development Canada’s Business Benefits Finder.
 
 <!-- coolcode:guide -->
-Choose an inventory edition and search in either language. Try the export title search to find advisory services, loan guarantees and named export programs, or search “apprentice” across all descriptions for wider coverage. Open a listing’s organization link to check current intake. Grant Trail shows previously disclosed awards.
+Try Hire someone and choose Wage support. Switch to Tax credits to see a different way to help with hiring. Open the full description, then check dates and eligibility with the organization. The July 2025 directory also lets you explore equipment, training, exports, research and starting a business.
 <!-- /coolcode:guide -->
 
 ## What a listing means
@@ -11,6 +11,8 @@ Choose an inventory edition and search in either language. Try the export title 
 The July 2025 workbook contains 1,616 listings and 671 distinct English organization labels. The November 2023 workbook contains 1,656 listings. ISED supplies bilingual program titles, short and long descriptions, organization names and optional links. A saved result counts workbook rows whose English title contains the stated term. The main search can also match French titles, either description and either organization name. Multiple keyword terms must all match. Provider and keyword filters can be combined.
 
 The edition describes what ISED recorded at that time. Contact the named provider for current application dates, eligibility, amounts and service boundaries. The workbook does not include structured intake status, geography or support-type fields. Some names or links change over time. When available only in the other language, the issuer link identifies that language. When both links are missing, the record shows that explicitly. The official workbook remains downloadable.
+
+[Hiring and wage support](https://coolcode.ca/programshelf/?goal=hire&help=wages) and [equipment loans](https://coolcode.ca/programshelf/?goal=equipment&help=loans) are starting points. Goal and help filters look for English word beginnings in names and short summaries. You can include full descriptions for wider coverage. These are clues and can include exclusions. Listings may appear under several kinds of help. The counts beside each kind include all other active filters. Matches in titles rank higher, with the original directory order breaking ties. The organization, language, directory date and optional title filters sit under the search box. Only fixed selections appear in the page address.
 
 Visitors can read the [export directory](https://coolcode.ca/programshelf/results/export-programs/) and [apprenticeship support directory](https://coolcode.ca/programshelf/results/apprenticeship-support/) without JavaScript. To research disclosed grants and contributions, use [Grant Trail](https://coolcode.ca/granttrail/).
 
@@ -37,4 +39,4 @@ To collect new source editions, install `openpyxl==3.1.5` and run `python3 scrip
 
 ## Expand or customize
 
-Edit `config.json` to add a saved search with a unique slug, English title substring, visitor question and interpretation. Run the build and visit its route under `results/`. Add a selected featured example to the tool manifest and hub catalogue when appropriate. Use `start_edition` to bring in earlier compatible workbooks from the same source. The importer discovers newly named, dated XLSX editions, checks the headers, bilingual records, licence and links, and retains captured editions. Review a new layout or large drop in an existing edition before publishing. The source workbook is credited in every generated view.
+Edit the `goals` and `support` lists in `config.json` to change the buttons and menu. Give each item a distinct slug across both lists, a label, English phrases and a short note. Keep existing slugs stable for shared links. Edit `topics` to add a saved search with a unique slug, English title substring, visitor question and interpretation. Run the build and visit its route under `results/`. Add a selected featured example to the tool manifest and hub catalogue when appropriate. Use `start_edition` to bring in earlier compatible workbooks from the same source. The importer discovers newly named, dated XLSX editions, checks the headers, bilingual records, licence and links, and retains captured editions. Review a new layout or large drop in an existing edition before publishing. The source workbook is credited in every generated view.

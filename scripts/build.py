@@ -32,10 +32,27 @@ def fill(template, values):
 def card(row):
     a = row["en"]
     url = a["url"] or row["fr"]["url"]
-    link = ('<a referrerpolicy="no-referrer" href="' + h(url, quote=True) + '">Visit organization' +
+    link = ('<a referrerpolicy="no-referrer" href="' + h(url, quote=True) + '">Check with the organization' +
             (' (français)' if not a["url"] else '') + ' ↗</a>') if url else '<p class="meta">The workbook supplies no organization link for this listing.</p>'
+    more = (f'<details><summary>Full program description</summary><p>{h(a["description"])}</p></details>'
+            if a["description"] and a["short"] and a["description"] != a["short"] else '')
     return (f'<article class="record"><h3>{h(a["title"])}</h3><p class="provider">{h(a["org"])}</p>'
-            f'<p class="summary">{h(a["description"] or a["short"])}</p>{link}</article>')
+            f'<p class="summary">{h(a["short"] or a["description"])}</p>{more}{link}</article>')
+
+
+def controls(groups, tag):
+    seen = set()
+    html = []
+    for g in groups:
+        key = g["slug"]
+        if key in seen or not SLUG.fullmatch(key) or not g["terms"] or not all(t.strip() for t in g["terms"]):
+            raise ValueError("Invalid or duplicate program filter")
+        seen.add(key)
+        attr = f'value="{key}" data-terms="{h(json.dumps(g["terms"]))}" data-note="{h(g["note"])}"'
+        if tag == 'button':
+            attr += ' type="button" aria-pressed="false"'
+        html.append(f'<{tag} {attr}>{h(g["label"])}</{tag}>')
+    return ''.join(html)
 
 
 def topic_matches(rows, topic):
@@ -48,7 +65,7 @@ def static_page(title, description, body, relative, depth, tool):
     return f"""<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{h(title)} · Program Shelf</title><meta name="description" content="{h(description, quote=True)}">
 <meta property="og:title" content="{h(title, quote=True)}"><meta property="og:description" content="{h(description, quote=True)}"><meta property="og:url" content="{url}">
-<link rel="canonical" href="{url}"><link rel="stylesheet" href="{prefix}style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
+<link rel="canonical" href="{url}"><link rel="stylesheet" href="{prefix}style.css?v=3"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
 <body data-tool-id="programshelf"><a class="skip" href="#main">Skip to results</a><header class="site wrap"><a href="{prefix}">Program Shelf</a><a href="https://coolcode.ca/">CoolCode.ca</a></header>
 <main id="main" class="wrap article"><h1>{h(title)}</h1><p class="lead">{h(description)}</p>{body}</main>
 <footer class="site wrap"><a href="{prefix}">Program Shelf directory</a><a href="{h(tool['source'])}">Source and instructions</a></footer></body></html>"""
@@ -70,6 +87,9 @@ def build(root=ROOT):
         if not data or len(data) != e["count"]:
             raise ValueError("Edition count mismatch")
         rows[e["id"]] = data
+    ids = [g["slug"] for g in config["goals"] + config["support"]]
+    if len(set(ids)) != len(ids):
+        raise ValueError("Goal and support slugs must be distinct")
     topics = config["topics"]
     if len({t["slug"] for t in topics}) != len(topics) or not all(SLUG.fullmatch(t["slug"]) and t["term"].strip() for t in topics):
         raise ValueError("Invalid or duplicate topic slug")
@@ -90,6 +110,7 @@ def build(root=ROOT):
             "COMMITMENTS":'<p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>',
             "ISSUE_LINK":'<a href="https://coolcode.ca/report/?tool=programshelf" referrerpolicy="no-referrer">Report an issue</a>',
             "EDITION_OPTIONS":''.join(f'<option value="{e["id"]}" data-file="{e["file"]}">{h(e["label"])}</option>' for e in editions),
+            "LATEST":h(latest["label"]), "GOALS":controls(config["goals"],"button"), "SUPPORT":controls(config["support"],"option"),
             "TOPIC_BUTTONS":''.join(f'<button type="button" data-topic="{t["slug"]}" data-term="{h(t["term"])}" aria-pressed="false">{h(t["title"])}</button>' for t in topics),
             "SUMMARY":f'{latest["count"]:,} listings in {h(latest["label"])}',
             "SAMPLE_ROWS":''.join(card(r) for r in current[:4]), "TOPIC_LINKS":links, "DATASET":h(source),
@@ -109,8 +130,8 @@ def build(root=ROOT):
             periods = ''.join(f'<li>{h(e["label"])} · {len(topic_matches(rows[e["id"]],t)):,} matching listings</li>' for e in editions)
             amount = f'{len(matches):,} matching listings among {latest["count"]:,} entries in {h(latest["label"])}.'
             body = (f'<p><strong>{amount}</strong> {scope}</p><h2>{h(t["question"])}</h2><p>{h(t["interpretation"])}</p>'
-                    f'<h2>Counts by inventory edition</h2><ul>{periods}</ul><p>Wording and coverage can change between editions. A listing can remain in an archive after applications close.</p>'
-                    f'<a class="action" href="../../?topic={t["slug"]}">Filter this search or switch editions</a><h2>{h(latest["label"])} listings</h2>'
+                    f'<details class="counts"><summary>Counts by inventory edition</summary><ul>{periods}</ul><p>Wording and coverage can change between editions. A listing can remain in an archive after applications close.</p></details>'
+                    f'<a class="action" href="../../?topic={t["slug"]}">Narrow these results</a><h2>{h(latest["label"])} listings</h2>'
                     + ''.join(card(r) for r in matches) +
                     f'<section class="sources"><p>Source: <a href="{h(source)}">ISED Business Benefits Finder</a> · <a href="{h(latest["workbook"])}">Download {h(latest["label"])} workbook</a> · <a href="{LICENCE}">Open Government Licence – Canada</a>.</p><p><a href="../">More saved searches</a> · <a href="https://coolcode.ca/granttrail/">Search disclosed awards in Grant Trail</a></p></section>')
             route = f'results/{t["slug"]}/'
@@ -119,7 +140,7 @@ def build(root=ROOT):
             (target / "index.html").write_text(static_page(t["title"],t["description"],body,route,2,tool),encoding="utf-8")
             urls.append(BASE + route)
             summary.append(f'<article class="record"><h2><a href="./{t["slug"]}/">{h(t["title"])}</a></h2><p>{amount}</p>{h(t["description"])}</article>')
-        (results / "index.html").write_text(static_page("Canadian business program searches","Browse dated program results, compare editions and check the issuer’s current information.",''.join(summary),"results/",1,tool),encoding="utf-8")
+        (results / "index.html").write_text(static_page("Canadian business program searches","Choose a topic to see programs with those words in their name. Open a listing to check the details with the organization.",''.join(summary),"results/",1,tool),encoding="utf-8")
         sitemap = ET.Element("urlset",xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
         for url in urls:
             ET.SubElement(ET.SubElement(sitemap,"url"),"loc").text=url

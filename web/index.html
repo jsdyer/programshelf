@@ -4,33 +4,43 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Find Canadian business support programs and services · Program Shelf</title>
   <meta name="description" content="{{DESCRIPTION}}">
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}
+  <link rel="stylesheet" href="./style.css?v=3">
+  <script type="module" src="./app.mjs?v=3"></script>{{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-<a class="skip" href="#search">Skip to program search</a>
-<header class="site wrap"><a href="https://coolcode.ca/">CoolCode.ca</a><nav aria-label="Program Shelf"><a href="./results/">Saved searches</a><a href="#source">Source</a></nav></header>
+<a class="skip" href="#results">Skip to listings</a>
+<header class="site wrap"><a href="https://coolcode.ca/">CoolCode.ca</a><nav aria-label="Program Shelf"><a href="./results/">Program guides</a><a href="#source">Source</a></nav></header>
 <main class="wrap">
-  <header class="intro"><h1>{{TITLE}}</h1><p>Find the organization behind a Canadian business program. Search funding, financing and advisory services recorded in ISED’s Business Benefits Finder.</p>
+  <header class="intro"><h1>{{TITLE}}</h1><p>Looking for help with a business in Canada? Pick a goal or search below. The <span id="date">{{LATEST}}</span> directory shows what was offered. Check with the organization before applying.</p>
   {{COMMITMENTS}}</header>
-  <section class="search" aria-labelledby="search"><h2 id="search">Search the program directory</h2>
-    <div class="filters">
-      <label class="wide">Program, service or keyword<input id="q" type="search" placeholder="e.g. export, apprenticeship or recherche" autocomplete="off"></label>
-      <label>Organization<input id="org" type="search" list="providers" placeholder="Any organization" autocomplete="off"><datalist id="providers"></datalist></label>
-      <label>Inventory edition<select id="edition">{{EDITION_OPTIONS}}</select></label>
-      <label>Record language<select id="lang"><option value="en">English</option><option value="fr">Français</option></select></label>
+  <noscript><style>.search,#more{display:none}</style><p>Browse the <a href="./results/">program guides</a> or read the examples below.</p></noscript>
+  <section class="search" aria-labelledby="search"><h2 id="search">What are you trying to do?</h2>
+    <div id="goals" class="goals">{{GOALS}}</div>
+    <p id="guide" hidden></p>
+    <div class="filters primary">
+      <label>Search in English or French<input id="q" type="search" placeholder="Try CanExport, apprentice or Halifax" autocomplete="off"></label>
+      <label>What kind of help?<select id="help"><option value="">Any kind</option>{{SUPPORT}}</select></label>
     </div>
-    <div class="presets"><span>Try a title search</span>{{TOPIC_BUTTONS}}<button id="clear" type="button">Clear search</button></div>
-    <p class="hint" id="scope">Keywords match both languages. Choose a saved search to match words in the English title.</p>
+    <p id="advice" hidden></p>
+    <label id="wider" hidden><input type="checkbox" id="expand"> Include matches in full program descriptions</label>
+    <details id="options"><summary>Organization, language and year</summary>
+      <div class="filters">
+        <label>Organization<input id="org" type="search" list="providers" placeholder="Any organization" autocomplete="off"><datalist id="providers"></datalist></label>
+        <label>Show listings in<select id="lang"><option value="en">English</option><option value="fr">Français</option></select></label>
+        <label>Directory date<select id="edition">{{EDITION_OPTIONS}}</select></label>
+      </div>
+      <div class="presets"><span>Limit to words in the English program name</span>{{TOPIC_BUTTONS}}</div>
+    </details>
+    <div class="tools"><a id="jump" href="#results">See listings ↓</a><span id="scope">The directory lists programs from a particular date. Check with the organization before applying.</span><button id="clear" type="button">Clear filters</button></div>
   </section>
-  <section aria-labelledby="results"><div class="results-head"><h2 id="results">Programs &amp; services</h2><p role="status" id="status">{{SUMMARY}}</p></div>
-    <p id="notice">This edition records what ISED listed at the time. Confirm current intake, eligibility and service area with the organization.</p>
-    <div id="records">{{SAMPLE_ROWS}}</div><button id="more" type="button" hidden>Show more programs</button>
-    <noscript><p>Enable JavaScript to filter the full inventory. The saved searches and workbook are available below.</p></noscript>
+  <section aria-labelledby="results"><div class="results-head"><h2 id="results" tabindex="-1">Programs and services</h2><p role="status" id="status">{{SUMMARY}}</p></div>
+    <p id="notice">Ask the organization whether applications are open, where it operates and who qualifies.</p>
+    <div id="records">{{SAMPLE_ROWS}}</div><a class="back" href="#search">↑ Change filters</a> <button id="more" type="button" hidden>Show more programs</button>
+    <noscript><p>Enable JavaScript to filter the full inventory. The program guides and workbook are available below.</p></noscript>
   </section>
-  <section class="sources" id="source"><h2>Source and saved searches</h2><p>{{EDITION_NOTE}} Organization names follow the workbook. Some listings have a link in just one language or none. Searches run on this device.</p>
+  <section class="sources" id="source"><h2>How the directory works</h2><p>Innovation, Science and Economic Development Canada (ISED) publishes the Business Benefits Finder. CoolCode searches its saved listings. A place name finds mentions of that place and may miss programs available nationwide.</p><p><a href="./results/apprenticeship-support/">See an example with apprentices</a>. One program helps with wages and another offers a tax credit. Goal and help filters look for English wording in program names and short summaries. Tick the box to include full descriptions too. A listing can mention several kinds of help, including costs it excludes. Search both languages and full descriptions with the text box. Clear the filters for the widest search.</p><p>{{EDITION_NOTE}} Organization names follow the workbook. Some listings have a link in just one language or none. Searches run on this device.</p>
   <nav aria-label="Saved program searches">{{TOPIC_LINKS}}</nav>
-  <p><a href="{{DATASET}}">ISED source catalogue</a> · <a href="{{WORKBOOK}}">Download the latest saved edition (XLSX)</a> · <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a></p>
+  <p><a href="{{DATASET}}">ISED source catalogue</a> · <a href="{{WORKBOOK}}">Download the latest saved directory (XLSX)</a> · <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a></p>
   <p>Looking for recipients or amounts already disclosed? <a href="https://coolcode.ca/granttrail/">Search federal grants and contributions in Grant Trail</a>.</p></section>
 </main><footer class="site wrap"><a href="{{SOURCE_URL}}">Code and refresh instructions</a>{{ISSUE_LINK}}</footer>
 </body></html>

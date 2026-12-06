@@ -20,10 +20,24 @@ def main():
         try:
             with sync_playwright() as pw:
                 browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'))
-                for width,label in [(390,'mobile'),(1280,'desktop')]:
+                for width,label in [(320,'narrow'),(390,'mobile'),(1280,'desktop')]:
                     page=browser.new_page(viewport={'width':width,'height':850})
                     page.goto(f'http://127.0.0.1:{server.server_port}/programshelf/')
                     expect(page.locator('#more')).to_be_visible()
+                    page.locator('button[value="hire"]').click()
+                    page.select_option('#help','wages')
+                    expect(page.locator('#records')).to_contain_text('Apprenticeship Wage Subsidy')
+                    assert 'goal=hire' in page.url and 'help=wages' in page.url
+                    page.reload()
+                    expect(page.locator('#help')).to_have_value('wages')
+                    page.locator('#records details summary').first.click()
+                    expect(page.locator('#records details p').first).to_be_visible()
+                    page.check('#expand')
+                    page.fill('#q','apprentice')
+                    assert 'apprentice' not in page.url and 'full=1' in page.url
+                    page.locator('#clear').click()
+                    assert 'goal=' not in page.url and not page.is_checked('#expand')
+                    page.locator('#options summary').click()
                     page.locator('[data-topic="apprenticeship-support"]').click()
                     expect(page.locator('#records')).to_contain_text('Apprenticeship')
                     page.locator('#lang').select_option('fr')

@@ -1,7 +1,7 @@
 {
   "id": "programshelf",
   "title": "Program Shelf",
-  "description": "Search dated Canadian business support programs and services in English and French. Compare ISED editions and follow the issuing organization to check current intake.",
+  "description": "Find Canadian programs that mention hiring, equipment, training or starting a business. Compare grants, loans, tax credits and advice, then check with the organization that offers the program.",
   "category": "money",
   "tags": [
     "Canada",
@@ -11,7 +11,13 @@
     "export",
     "advisory services",
     "ISED",
-    "historical editions"
+    "historical editions",
+    "wage subsidies",
+    "small business grants",
+    "tax credits",
+    "equipment financing",
+    "mentoring",
+    "apprenticeship"
   ],
   "icon": "landmark",
   "url": "/programshelf/",
@@ -50,6 +56,18 @@
     {
       "path": "results/apprenticeship-support/",
       "title": "Canadian apprenticeship support for employers"
+    },
+    {
+      "path": "results/business-loans/",
+      "title": "Business loans and loan guarantees"
+    },
+    {
+      "path": "results/business-grants/",
+      "title": "Grants for businesses and projects"
+    },
+    {
+      "path": "results/business-tax-credits/",
+      "title": "Tax credits for businesses"
     }
   ],
   "dataset": {

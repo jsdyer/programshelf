@@ -17,6 +17,161 @@
       "description": "Compare employer apprenticeship programs appearing by name in the ISED workbook and follow their issuers for current rules.",
       "question": "Which apprenticeship costs can an employer ask about?",
       "interpretation": "Check whether the listing describes a tax credit or a wage subsidy. Those are different ways to support a hire. Verify the apprentice, trade, location and employment period with the organization that runs the program."
+    },
+    {
+      "slug": "business-loans",
+      "title": "Business loans and loan guarantees",
+      "term": "loan",
+      "description": "Browse Canadian listings with “loan” in the name. Read what each organization offers and follow its link to check the current rules.",
+      "question": "Does the program lend you money or help you borrow?",
+      "interpretation": "A loan needs repayment. A guarantee helps a lender offer credit. Ask about interest, fees and security."
+    },
+    {
+      "slug": "business-grants",
+      "title": "Grants for businesses and projects",
+      "term": "grant",
+      "description": "Browse Canadian listings with “grant” in the name. Read what each organization offers and follow its link to check the current rules.",
+      "question": "How much of the project could a grant cover?",
+      "interpretation": "Ask how much you must contribute, when you get paid and what conditions you must meet to keep the funding."
+    },
+    {
+      "slug": "business-tax-credits",
+      "title": "Tax credits for businesses",
+      "term": "tax credit",
+      "description": "Browse Canadian listings with “tax credit” in the name. Read what each organization offers and follow its link to check the current rules.",
+      "question": "How does a tax credit help with costs?",
+      "interpretation": "Check which costs you can claim, when to file and whether the credit is refundable."
+    }
+  ],
+  "goals": [
+    {
+      "slug": "start",
+      "label": "Start a business",
+      "terms": [
+        "start a business",
+        "starting a business",
+        "start your business",
+        "start-up",
+        "startup",
+        "new business",
+        "entrepreneurship",
+        "business plan"
+      ],
+      "note": "Look for help with a business plan, early costs or finding a mentor. Check whether you can apply before registering your business."
+    },
+    {
+      "slug": "hire",
+      "label": "Hire someone",
+      "terms": [
+        "hire",
+        "hiring",
+        "wage subsid",
+        "apprentice",
+        "internship",
+        "summer jobs",
+        "work placement"
+      ],
+      "note": "A wage subsidy can cover part of someone’s pay. A tax credit works through your taxes. Ask whether you need approval before the person starts."
+    },
+    {
+      "slug": "equipment",
+      "label": "Buy equipment",
+      "terms": [
+        "equipment",
+        "machinery",
+        "capital purchase"
+      ],
+      "note": "Check which purchases qualify, whether used equipment counts and whether you can order before approval."
+    },
+    {
+      "slug": "train",
+      "label": "Train staff",
+      "terms": [
+        "training",
+        "skills development",
+        "upskill",
+        "retrain",
+        "apprentice"
+      ],
+      "note": "Look for help with tuition, course fees or wages during training. Check who chooses the course."
+    },
+    {
+      "slug": "export",
+      "label": "Sell abroad",
+      "terms": [
+        "export",
+        "international market",
+        "foreign market",
+        "trade mission"
+      ],
+      "note": "Some programs help you find buyers. Others help pay for travel or finance an order. Check which countries and expenses qualify."
+    },
+    {
+      "slug": "research",
+      "label": "Develop a product",
+      "terms": [
+        "research and development",
+        "R&D",
+        "prototype",
+        "product development",
+        "commercialization",
+        "proof of concept"
+      ],
+      "note": "Check whether the program supports an early idea, a prototype or getting a finished product to market. Some projects need a research partner."
+    }
+  ],
+  "support": [
+    {
+      "slug": "grants",
+      "label": "Grants",
+      "terms": [
+        "grant",
+        "non-repayable"
+      ],
+      "note": "Ask how much you must contribute, when you get paid and what conditions you must meet to keep the funding."
+    },
+    {
+      "slug": "loans",
+      "label": "Loans and guarantees",
+      "terms": [
+        "loan",
+        "line of credit"
+      ],
+      "note": "A loan needs repayment. A guarantee helps a lender offer credit. Ask about interest, fees and security."
+    },
+    {
+      "slug": "wages",
+      "label": "Wage support",
+      "terms": [
+        "wage subsid",
+        "wage support",
+        "wage reimbursement",
+        "salary subsid",
+        "wage assistance",
+        "wage cost",
+        "salary cost"
+      ],
+      "note": "Check which workers qualify, how much pay is covered and for how long."
+    },
+    {
+      "slug": "tax",
+      "label": "Tax credits",
+      "terms": [
+        "tax credit"
+      ],
+      "note": "Check which costs you can claim, when to file and whether the credit is refundable."
+    },
+    {
+      "slug": "advice",
+      "label": "Advice and mentoring",
+      "terms": [
+        "mentor",
+        "advice",
+        "advisory",
+        "coaching",
+        "counselling"
+      ],
+      "note": "These listings mention guidance. Ask who you will work with and whether there is a fee."
     }
   ]
 }

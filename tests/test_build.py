@@ -24,6 +24,9 @@ class ProgramTests(unittest.TestCase):
             self.assertTrue((site/'results/tax-credits/index.html').is_file())
             parent = (site/'index.html').read_text()
             self.assertIn('data-coolcode-commitments',parent)
+            self.assertIn('Buy equipment',parent)
+            self.assertIn('Include matches in full program descriptions',parent)
+            self.assertIn('Full program description',(site/'results/apprenticeship-support/index.html').read_text())
             urls = [n.text for n in ET.parse(site/'sitemap.xml').getroot().iter() if n.tag.endswith('}loc')]
             for url in urls:
                 path=site/url.split('/programshelf/')[1]/'index.html'
