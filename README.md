@@ -3,7 +3,7 @@
 [Search Canadian business support programs](https://coolcode.ca/programshelf/) by topic or organization, read published descriptions in English or French, and compare dated editions of Innovation, Science and Economic Development Canada’s Business Benefits Finder.
 
 <!-- coolcode:guide -->
-Try Hire someone and choose Wage support. Switch to Tax credits to see a different way to help with hiring. Open the full description, then check dates and eligibility with the organization. The July 2025 directory also lets you explore equipment, training, exports, research and starting a business.
+Choose Develop a product, then Tax credits. Try the SR&ED shortcut to find the federal research incentive and related mentions. Scan titles and organizations, open the promising listings and print a shortlist across searches. Check current eligibility and deadlines with each provider.
 <!-- /coolcode:guide -->
 
 ## What a listing means
@@ -20,7 +20,7 @@ Visitors can read the [export directory](https://coolcode.ca/programshelf/result
 
 Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). Source: [ISED Business Benefits Finder](https://open.canada.ca/data/en/dataset/4e75337e-70d0-4ed7-92d1-3b85192ec6b1). CoolCode independently formats the data. The source does not endorse this application.
 
-The site loads one saved edition at a time. Searches and language choices stay in the browser. The public status file records the successful source check, edition names, source workbook URLs, SHA-256 checksums and listing counts. Source dates are independent of the check time.
+The shortlist uses page memory only. Reloading clears it. Print while it is open to keep the dated listings and provider links. The organization suggestions narrow with the other filters. SR&ED, SRED and SR and ED also match the full English program name. The site loads one saved edition at a time. Searches and language choices stay in the browser. The public status file records the successful source check, edition names, source workbook URLs, SHA-256 checksums and listing counts. Source dates are independent of the check time.
 
 ## Run, refresh and publish
 

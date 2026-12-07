@@ -4,8 +4,8 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Find Canadian business support programs and services · Program Shelf</title>
   <meta name="description" content="{{DESCRIPTION}}">
-  <link rel="stylesheet" href="./style.css?v=3">
-  <script type="module" src="./app.mjs?v=3"></script>{{VISIT_COUNTER}}
+  <link rel="stylesheet" href="./style.css?v=4">
+  <script type="module" src="./app.mjs?v=4"></script>{{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
 <a class="skip" href="#results">Skip to listings</a>
@@ -17,8 +17,9 @@
   <section class="search" aria-labelledby="search"><h2 id="search">What are you trying to do?</h2>
     <div id="goals" class="goals">{{GOALS}}</div>
     <p id="guide" hidden></p>
+    <p id="research-example" hidden>Looking for research incentives? <button type="button" id="sred">Find SR&amp;ED mentions</button></p>
     <div class="filters primary">
-      <label>Search in English or French<input id="q" type="search" placeholder="Try CanExport, apprentice or Halifax" autocomplete="off"></label>
+      <label>Search in English or French<input id="q" type="search" placeholder="Try SR&amp;ED, apprentice or Halifax" autocomplete="off"></label>
       <label>What kind of help?<select id="help"><option value="">Any kind</option>{{SUPPORT}}</select></label>
     </div>
     <p id="advice" hidden></p>
@@ -34,8 +35,17 @@
     <div class="tools"><a id="jump" href="#results">See listings ↓</a><span id="scope">The directory lists programs from a particular date. Check with the organization before applying.</span><button id="clear" type="button">Clear filters</button></div>
   </section>
   <section aria-labelledby="results"><div class="results-head"><h2 id="results" tabindex="-1">Programs and services</h2><p role="status" id="status">{{SUMMARY}}</p></div>
+    <div class="sift" id="sift" hidden>
+      <label><input type="checkbox" id="compact"> Scan titles and organizations</label>
+      <a href="#search">Change filters ↑</a>
+      <a id="kept-link" href="#shortlist" hidden></a>
+    </div>
+    <details id="shortlist" hidden><summary id="kept-count"></summary>
+      <p>These choices stay here as you search or switch editions. Save a copy before you reload or leave. The date beside each program identifies its directory.</p>
+      <button type="button" id="print">Print shortlist</button><div id="kept"></div>
+    </details>
     <p id="notice">Ask the organization whether applications are open, where it operates and who qualifies.</p>
-    <div id="records">{{SAMPLE_ROWS}}</div><a class="back" href="#search">↑ Change filters</a> <button id="more" type="button" hidden>Show more programs</button>
+    <div id="records">{{SAMPLE_ROWS}}</div><a class="back" href="#search">↑ Change filters</a> <a id="bottom-list" href="#shortlist" hidden>View shortlist ↑</a>  <button id="more" type="button" hidden>Show more programs</button>
     <noscript><p>Enable JavaScript to filter the full inventory. The program guides and workbook are available below.</p></noscript>
   </section>
   <section class="sources" id="source"><h2>How the directory works</h2><p>Innovation, Science and Economic Development Canada (ISED) publishes the Business Benefits Finder. CoolCode searches its saved listings. A place name finds mentions of that place and may miss programs available nationwide.</p><p><a href="./results/apprenticeship-support/">See an example with apprentices</a>. One program helps with wages and another offers a tax credit. Goal and help filters look for English wording in program names and short summaries. Tick the box to include full descriptions too. A listing can mention several kinds of help, including costs it excludes. Search both languages and full descriptions with the text box. Clear the filters for the widest search.</p><p>{{EDITION_NOTE}} Organization names follow the workbook. Some listings have a link in just one language or none. Searches run on this device.</p>

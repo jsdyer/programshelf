@@ -1,7 +1,7 @@
 {
   "id": "programshelf",
   "title": "Program Shelf",
-  "description": "Find Canadian programs that mention hiring, equipment, training or starting a business. Compare grants, loans, tax credits and advice, then check with the organization that offers the program.",
+  "description": "Find Canadian business programs by goal, compare grants, loans and tax credits, and print a shortlist from the dated Business Benefits Finder directory.",
   "category": "money",
   "tags": [
     "Canada",
@@ -17,7 +17,10 @@
     "tax credits",
     "equipment financing",
     "mentoring",
-    "apprenticeship"
+    "apprenticeship",
+    "SR&ED",
+    "SRED",
+    "research funding"
   ],
   "icon": "landmark",
   "url": "/programshelf/",

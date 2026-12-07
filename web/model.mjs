@@ -10,10 +10,12 @@ export function mentioned(text, terms) {
   return terms.filter(t => words.includes(' ' + phrase(t)));
 }
 
+// Recognize common typed versions of the research tax incentive.
+const searchTerms = text => normalize(text).replace(/\bsr\s*(?:&|and)?\s*ed\b/g,'sred');
 export function prepare(rows, groups = []) {
   return rows.map(row => {
     const org = normalize(row.en.org + ' ' + row.fr.org);
-    const full = normalize([row.en, row.fr].flatMap(r => [r.title, r.short, r.description, r.org]).join(' '));
+    const full = searchTerms([row.en, row.fr].flatMap(r => [r.title, r.short, r.description, r.org]).join(' '));
     const matches = new Map(), extended = new Map();
     for (const g of groups) {
       const title = mentioned(row.en.title, g.terms);
@@ -21,18 +23,20 @@ export function prepare(rows, groups = []) {
       if (terms.length) matches.set(g.id, {title:!!title.length});
       else if (mentioned(row.en.description,g.terms).length) extended.set(g.id,{description:true});
     }
-    return {row, org, full, matches, extended, enTitle: normalize(row.en.title), frTitle:normalize(row.fr.title)};
+    const research = /scientific research and experimental development/i.test(row.en.title);
+    const enTitle = searchTerms(row.en.title) + (research ? ' sred' : '');
+    return {row, org, full:full + (research ? ' sred' : ''), matches, extended, enTitle, frTitle:searchTerms(row.fr.title)};
   });
 }
 
 export function find(records, query, provider, titleTerm, goal, help, expand=false) {
-  const words = normalize(query).split(/\s+/).filter(Boolean);
+  const words = searchTerms(query).split(/\s+/).filter(Boolean);
   const organization = normalize(provider), term = normalize(titleTerm);
   const candidates = expand ? records.map(r => ({...r,matches:new Map([...r.matches,...r.extended])})) : records;
   const score = r => 2 * words.filter(w => r.enTitle.includes(w) || r.frTitle.includes(w)).length +
     Number(!!r.matches.get(goal)?.title) + Number(!!r.matches.get(help)?.title) -
     Number(!!r.matches.get(goal)?.description) - Number(!!r.matches.get(help)?.description);
-  const broad = candidates.filter(r => (!term || r.enTitle.includes(term)) &&
+  const broad = candidates.filter(r => (!term || normalize(r.row.en.title).includes(term)) &&
     (!goal || r.matches.has(goal)) && r.org.includes(organization) &&
     words.every(word => r.full.includes(word)));
   const counts = new Map();

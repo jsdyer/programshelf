@@ -1,4 +1,4 @@
-import {prepare, find, issuer} from './model.mjs?v=3';
+import {prepare, find, issuer} from './model.mjs?v=4';
 
 const $ = id => document.getElementById(id);
 const edition = $('edition'), query = $('q'), provider = $('org'), language = $('lang'), records = $('records'), help = $('help');
@@ -8,7 +8,7 @@ const kinds = [...help.options];
 const groups = [...goals, ...kinds.slice(1)].map(b => ({id:b.value, terms:JSON.parse(b.dataset.terms)}));
 const labels = new Map(kinds.map(o => [o.value, o.textContent]));
 const editions = new Map([...edition.options].map(o => [o.value, o]));
-const cache = new Map();
+const cache = new Map(), saved = new Map();
 const pageSize = 16;
 let entries = [], hits = [], shown = 0, selected = '', goal = '', version = 0;
 const expand = $('expand');
@@ -39,7 +39,19 @@ function element(tag, text, cls) {
   return node;
 }
 
-function card({row, matches}) {
+function updateSaved() {
+  const n = saved.size;
+  const label = 'Shortlist (' + n + ')';
+  for (const id of ['shortlist','kept-link','bottom-list']) $(id).hidden = !n;
+  $('kept-count').textContent = $('kept-link').textContent = label;
+  $('kept').replaceChildren(...[...saved].map(([row,date]) => card({row},date)));
+  for (const button of records.querySelectorAll('.keep')) {
+    const kept=saved.has(button.listing);
+    button.setAttribute('aria-pressed',String(kept));
+    button.textContent=kept?'✓ On shortlist':'Add to shortlist';
+  }
+}
+function card({row, matches}, savedDate='') {
   const lang = language.value;
   const record = row[lang];
   const article = element('article', '', 'record');
@@ -47,7 +59,19 @@ function card({row, matches}) {
   const org = element('p', record.org, 'provider');
   const description = element('p', record.short || record.description, 'summary');
   for (const child of [title, org, description]) child.lang = lang;
+  if (savedDate) article.append(element('small',savedDate));
   article.append(title, description, org);
+  const keep=element('button',savedDate?'Remove':'Add to shortlist','keep');
+  keep.type='button';
+  keep.listing=row;
+  keep.setAttribute('aria-label',(savedDate?'Remove ':'Shortlist ')+record.title);
+  keep.onclick=()=>{
+    if(saved.has(row)) saved.delete(row);
+    else saved.set(row,editions.get(edition.value).textContent);
+    updateSaved();
+    if(savedDate) (saved.size?$('kept-count'):$('compact')).focus();
+  };
+  article.append(keep);
   if (record.description && record.short && record.description !== record.short) {
     const details = element('details','');
     const full = element('p',record.description);
@@ -55,14 +79,25 @@ function card({row, matches}) {
     details.append(element('summary','Full program description'),full);
     article.append(details);
   }
-  if ([goal,help.value].some(k => matches.get(k)?.description)) article.append(element('p','Matched in the full English description.','meta'));
-  const tags = kinds.slice(1).filter(o => matches.has(o.value)).map(o => labels.get(o.value));
+  if (!savedDate && [goal,help.value].some(k => matches.get(k)?.description)) article.append(element('p','Matched in the full English description.','meta'));
+  const tags = savedDate ? [] : kinds.slice(1).filter(o => matches.has(o.value)).map(o => labels.get(o.value));
   if (tags.length) article.append(element('p','Mentions · ' + tags.join(' · '),'meta'));
   const link = issuer(row,lang);
   if (link.url) {
     const a = element('a','Check with the organization' + (link.language !== lang ? (link.language === 'en' ? ' (English)' : ' (français)') : '') + ' ↗');
     a.href = link.url; a.hreflang = link.language; a.rel = 'noreferrer'; article.append(a);
   } else article.append(element('p','No link supplied. Look up the organization named above to check the current rules.','meta'));
+  if(!savedDate){
+    const show=element('button','Read listing','read');
+    show.type='button';
+    show.setAttribute('aria-expanded','false');
+    show.onclick=()=>{
+      const open=article.classList.toggle('expanded');
+      show.setAttribute('aria-expanded',String(open));
+      show.textContent=open?'Return to title':'Read listing';
+    };
+    article.insertBefore(show,keep);
+  }
   return article;
 }
 
@@ -72,6 +107,7 @@ function appendPage() {
   for (const row of hits.slice(shown,next)) fragment.append(card(row));
   records.append(fragment);
   shown = next;
+  updateSaved();
   const label = editions.get(edition.value).textContent;
   $('status').textContent = hits.length ? `${label} · Showing ${shown.toLocaleString()} of ${hits.length.toLocaleString()} matching listings` :
     `${label} · No matches. Try fewer words, choose Any kind or clear the filters.`;
@@ -95,6 +131,13 @@ function search() {
   $('scope').textContent = scope.join(' ');
   const result = find(entries,query.value,provider.value,active?.dataset.term,goal,help.value,!$('wider').hidden && expand.checked);
   hits = result.hits;
+  $('sift').hidden=false;
+  $('research-example').hidden=goal!=='research' || !!query.value || !hits.some(r=>r.full.includes('sred'));
+  // Offer only organizations still present in the filtered list. Leave typing unrestricted.
+  if(!provider.value){
+    const providers = [...new Set(hits.map(r => r.row[language.value].org))].sort((a,b) => a.localeCompare(b,language.value));
+    $('providers').replaceChildren(...providers.map(p => new Option(p,p)));
+  }
   $('jump').textContent = hits.length ? 'See ' + hits.length.toLocaleString() + (hits.length === 1 ? ' listing ↓' : ' listings ↓') : 'No matches ↓';
   for (const o of kinds) {
     const count = o.value ? result.counts.get(o.value) || 0 : result.total;
@@ -119,8 +162,6 @@ async function load() {
     }
     if (call !== version) return;
     entries = cache.get(item.value);
-    const providers = [...new Set(entries.map(r => r.row[language.value].org))].sort((a,b) => a.localeCompare(b,language.value));
-    $('providers').replaceChildren(...providers.map(p => new Option(p,p)));
     search();
   } catch {
     if (call !== version) return;
@@ -140,5 +181,16 @@ $('clear').addEventListener('click', () => {
   goal = selected = help.value = query.value = provider.value = '';
   update(); query.focus();
 });
+$('sred').onclick=()=>{
+  query.value='SR&ED';
+  search();
+  $('results').focus();
+};
+$('compact').onchange=()=>records.classList.toggle('compact',$('compact').checked);
+for(const id of ['kept-link','bottom-list']) $(id).onclick=()=>{
+  $('shortlist').open=true;
+  $('kept-count').focus();
+};
+$('print').onclick=()=>window.print();
 $('more').addEventListener('click',appendPage);
 load();

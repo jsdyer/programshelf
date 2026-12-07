@@ -26,3 +26,10 @@ test('goals, overlapping help counts and broader descriptions preserve evidence'
  assert.equal(b.hits.length,2);assert.ok(b.hits[1].matches.get('borrow').description);
  assert.equal(find(rows,'','','','buy','borrow').hits.length,1);
 });
+
+test('common SR&ED spellings find the full program title first',()=>{
+ const main={...sample,en:{...sample.en,title:'Scientific Research and Experimental Development Tax Incentive Program'}};
+ const other={...sample,en:{...sample.en,description:'Mentions SR&ED'}};
+ const rows=prepare([other,main]);
+ for(const q of ['SR&ED','sred','SR and ED','SR & ED'])assert.deepEqual(matching(rows,q,'',''),[main,other]);
+});
