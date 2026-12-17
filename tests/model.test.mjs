@@ -33,3 +33,11 @@ test('common SR&ED spellings find the full program title first',()=>{
  const rows=prepare([other,main]);
  for(const q of ['SR&ED','sred','SR and ED','SR & ED'])assert.deepEqual(matching(rows,q,'',''),[main,other]);
 });
+
+test('French incentive shorthand resolves to the same bilingual listing and excludes generic terms',()=>{
+  const main={...sample,en:{...sample.en,title:'Scientific Research and Experimental Development'}};
+  const mention={...sample,fr:{...sample.fr,description:'Voir le crédit de RS&DE'}};
+  const rows=prepare([sample,mention,main]);
+  for(const q of ['RS&DE','rsde','RS & DE','RS et DE','SR&ED'])
+    assert.deepEqual(matching(rows,q,'',''),[main,mention]);
+});

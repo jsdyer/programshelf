@@ -38,6 +38,8 @@ class ProgramTests(unittest.TestCase):
     def test_reordered_columns_unicode_and_bad_provider(self):
         fields=[f'{f} - {l}' for l in ('French','English') for f in COLUMNS]
         data=['Titre','Bref','Texte','Équipe',None,'Title','Short','Text','Team','https://example.ca']
+        with self.assertRaisesRegex(ValueError, 'ambiguous program column'):
+            parse_sheet([fields+['Title  - English'],data+['Conflicting title']])
         row=parse_sheet([fields,data])[0]
         self.assertEqual(row['fr']['org'],'Équipe')
         self.assertEqual(row['en']['url'],'https://example.ca')

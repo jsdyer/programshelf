@@ -10,8 +10,8 @@ export function mentioned(text, terms) {
   return terms.filter(t => words.includes(' ' + phrase(t)));
 }
 
-// Recognize common typed versions of the research tax incentive.
-const searchTerms = text => normalize(text).replace(/\bsr\s*(?:&|and)?\s*ed\b/g,'sred');
+// Match both official-language abbreviations for the same incentive.
+const searchTerms = text => normalize(text).replace(/\b(?:sr\s*(?:&|and)?\s*ed|rs\s*(?:&|et)?\s*de)\b/g,'sred');
 export function prepare(rows, groups = []) {
   return rows.map(row => {
     const org = normalize(row.en.org + ' ' + row.fr.org);

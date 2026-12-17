@@ -70,7 +70,13 @@ def clean_url(value):
 def parse_sheet(rows):
     iterator = iter(rows)
     header = [re.sub(r"\s+", " ", str(v or "")).strip().lower() for v in next(iterator)]
-    columns = [[header.index(f"{field} - {language}".lower()) for field in COLUMNS] for language in ("English", "French")]
+    columns = []
+    for language in ("English", "French"):
+        labels = [f"{field} - {language}".lower() for field in COLUMNS]
+        for label in labels:
+            if header.count(label) != 1:
+                raise ValueError("Missing or ambiguous program column: " + label)
+        columns.append([header.index(label) for label in labels])
     rows = []
     for row in iterator:
         if not any(row):

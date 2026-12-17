@@ -30,6 +30,8 @@ def main():
                     first=page.locator('#records article').first
                     expect(first).to_contain_text('Scientific Research and Experimental Development')
                     assert 'sred' not in page.url.lower()
+                    page.fill('#q','RS&DE')
+                    expect(first).to_contain_text('Scientific Research and Experimental Development')
                     page.check('#compact')
                     expect(first.locator('.summary')).to_be_hidden()
                     first.locator('.read').click()

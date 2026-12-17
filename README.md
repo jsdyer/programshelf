@@ -3,7 +3,7 @@
 [Search Canadian business support programs](https://coolcode.ca/programshelf/) by topic or organization, read published descriptions in English or French, and compare dated editions of Innovation, Science and Economic Development Canada’s Business Benefits Finder.
 
 <!-- coolcode:guide -->
-Choose Develop a product, then Tax credits. Try the SR&ED shortcut to find the federal research incentive and related mentions. Scan titles and organizations, open the promising listings and print a shortlist across searches. Check current eligibility and deadlines with each provider.
+Choose Develop a product, then Tax credits. Try the SR&ED shortcut or search for RS&DE in French to find the federal research incentive and related mentions. Scan titles and organizations, open the promising listings and print a shortlist across searches. Check current eligibility and deadlines with each provider.
 <!-- /coolcode:guide -->
 
 ## What a listing means
